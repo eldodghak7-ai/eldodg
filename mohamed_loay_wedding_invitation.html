@@ -1,0 +1,886 @@
+```dodg
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دعوة عقد قران | محمد & لؤي</title>
+
+  <!-- خطوط عربية أنيقة من Google Fonts مع خطوط احتياطية للعمل بدون إنترنت -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* متغيرات الألوان والتصميم الفاخر (زمردي داكن مع ذهبي دافئ) */
+    :root {
+      --bg-deep: #0b1915;
+      --bg-emerald: #112620;
+      --card-bg: rgba(19, 41, 34, 0.78);
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-soft: rgba(212, 175, 55, 0.35);
+      --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8220 100%);
+      --text-main: #f8f5ee;
+      --text-muted: #c9d1cd;
+      --font-serif: 'Amiri', Georgia, serif;
+      --font-sans: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.7;
+      /* خلفية هندسية إسلامية خفيفة مدمجة بصيغة SVG للعمل أوفلاين */
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 10% 90%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M40 0L50 30L80 40L50 50L40 80L30 50L0 40L30 30Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* طبقة اللمعان والنجوم المتساقطة */
+    #sparkles-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--gold-light);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--gold-primary);
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) scale(0.5);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.75;
+      }
+      80% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* ========================================
+       شاشة الغلاف الافتتاحية (Envelope Cover)
+       ======================================== */
+    #cover-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: radial-gradient(circle at center, #142f27 0%, #091511 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease, transform 0.9s ease;
+    }
+
+    #cover-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .cover-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 44px 28px;
+      border-radius: 28px;
+      background: rgba(15, 34, 28, 0.85);
+      border: 1px solid var(--gold-soft);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 6px rgba(15, 34, 28, 0.9),
+        inset 0 0 0 7px rgba(212, 175, 55, 0.25);
+      text-align: center;
+      position: relative;
+      backdrop-filter: blur(10px);
+      animation: cardEnter 1s ease-out;
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cover-ornament {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      color: var(--gold-primary);
+      opacity: 0.95;
+    }
+
+    .cover-subtitle {
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+
+    .cover-names {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 9vw, 3.3rem);
+      font-weight: 700;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .cover-date {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 38px;
+      border: none;
+      border-radius: 999px;
+      background: var(--gold-gradient);
+      color: #0b1915;
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(212, 175, 55, 0.45);
+    }
+
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ========================================
+       زر التحكم في الموسيقى العائم
+       ======================================== */
+    .music-fab {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 900;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-primary);
+      background: rgba(15, 34, 28, 0.92);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s ease, background 0.25s ease, opacity 0.4s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .music-fab.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .music-fab:hover {
+      transform: scale(1.08);
+    }
+
+    .music-fab.playing {
+      animation: pulseGold 2.2s infinite;
+    }
+
+    @keyframes pulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+
+    /* ========================================
+       محتوى الدعوة الرئيسي
+       ======================================== */
+    .main-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 36px 18px 90px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease 0.2s, transform 1s ease 0.2s;
+    }
+
+    .main-wrapper.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .invitation-card {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-soft);
+      border-radius: 30px;
+      padding: 40px 24px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 6px rgba(11, 25, 21, 0.65),
+        inset 0 0 0 7px rgba(212, 175, 55, 0.2);
+    }
+
+    .ayah {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+      line-height: 1.9;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 22px auto;
+      color: var(--gold-primary);
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      width: 60px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+
+    .event-badge {
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .invite-lead {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .couple-names {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 11vw, 3.8rem);
+      font-weight: 700;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.25;
+      margin: 8px 0 6px;
+    }
+
+    .rings-icon {
+      width: 44px;
+      height: 44px;
+      margin: 4px auto 12px;
+      color: var(--gold-primary);
+    }
+
+    /* ========================================
+       العداد التنازلي
+       ======================================== */
+    .countdown-title {
+      font-size: 0.92rem;
+      color: var(--gold-light);
+      margin: 26px 0 14px;
+      font-weight: 600;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .time-box {
+      background: rgba(11, 25, 21, 0.72);
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 14px 6px;
+    }
+
+    .time-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ========================================
+       بطاقات تفاصيل الموعد والمكان
+       ======================================== */
+    .details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: right;
+      background: rgba(11, 25, 21, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 18px;
+      padding: 15px 18px;
+    }
+
+    .detail-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-text strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .detail-text span {
+      font-size: 1rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* ========================================
+       الأزرار التفاعلية
+       ======================================== */
+    .actions-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .action-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--gold-gradient);
+      color: #0b1915;
+      border: none;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-soft);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(212, 175, 55, 0.18);
+    }
+
+    .closing-message {
+      margin-top: 30px;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      line-height: 1.7;
+    }
+
+    /* إشعار منبثق (Toast) */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #143028;
+      color: var(--gold-light);
+      border: 1px solid var(--gold-primary);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1200;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: rgba(201, 209, 205, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ملف الصوت المحلي الذي سيتم تشغيله عند فتح الدعوة -->
+  <audio id="bgMusic" src="wedding-song.mp3" loop preload="auto"></audio>
+
+  <!-- طبقة النجوم واللمعان الذهبي -->
+  <div id="sparkles-container" aria-hidden="true"></div>
+
+  <!-- شاشة الغلاف الافتتاحية -->
+  <div id="cover-overlay" role="dialog" aria-modal="true" aria-label="غلاف دعوة عقد القران">
+    <div class="cover-card">
+      <svg class="cover-ornament" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M32 6L38 22L54 24L42 36L45 52L32 44L19 52L22 36L10 24L26 22L32 6Z" />
+        <circle cx="32" cy="32" r="24" stroke-dasharray="3 4" />
+      </svg>
+      <p class="cover-subtitle">دعوة خاصة لحضور عقد قران</p>
+      <h1 class="cover-names">محمد & لؤي</h1>
+      <p class="cover-date">السبت 16 يناير 2027 • مسجد النور</p>
+      <button id="openInvitationBtn" class="open-btn" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+        <span>افتح الدعوة</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- زر تشغيل / إيقاف الموسيقى العائم -->
+  <button id="musicToggleBtn" class="music-fab" type="button" aria-label="تشغيل أو إيقاف الموسيقى" title="تشغيل / إيقاف الموسيقى">
+    <!-- أيقونة التشغيل -->
+    <svg id="iconPlay" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+    <!-- أيقونة الكتم -->
+    <svg id="iconMute" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <!-- المحتوى الرئيسي للدعوة -->
+  <main id="mainContent" class="main-wrapper">
+    <section class="invitation-card">
+      <p class="ayah">﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾</p>
+
+      <div class="divider">✦</div>
+
+      <span class="event-badge">💍 دعوة عقد قران</span>
+      <p class="invite-lead">بكل الحب والفرحة يسعدنا دعوتكم لحضور عقد قران</p>
+
+      <h2 class="couple-names">محمد & لؤي</h2>
+
+      <!-- أيقونة الدبلتين -->
+      <svg class="rings-icon" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="24" cy="22" r="12" />
+        <circle cx="40" cy="22" r="12" />
+        <path d="M32 6l2.5 4.5L32 13l-2.5-2.5L32 6z" fill="currentColor" stroke="none" />
+      </svg>
+
+      <!-- العداد التنازلي -->
+      <p class="countdown-title">العد التنازلي لموعد الفرحة</p>
+      <div class="countdown-grid" aria-live="polite">
+        <div class="time-box">
+          <div id="days" class="time-value">00</div>
+          <div class="time-label">يوم</div>
+        </div>
+        <div class="time-box">
+          <div id="hours" class="time-value">00</div>
+          <div class="time-label">ساعة</div>
+        </div>
+        <div class="time-box">
+          <div id="minutes" class="time-value">00</div>
+          <div class="time-label">دقيقة</div>
+        </div>
+        <div class="time-box">
+          <div id="seconds" class="time-value">00</div>
+          <div class="time-label">ثانية</div>
+        </div>
+      </div>
+
+      <!-- تفاصيل الحدث -->
+      <div class="details-list">
+        <div class="detail-item">
+          <div class="detail-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <div class="detail-text">
+            <strong>التاريخ</strong>
+            <span>السبت الموافق 16 يناير 2027</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="detail-text">
+            <strong>الموعد</strong>
+            <span>من الساعة 9:00 إلى 10:00 مساءً</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div class="detail-text">
+            <strong>المكان</strong>
+            <span>مسجد النور</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- الأزرار التفاعلية -->
+      <div class="actions-grid">
+        <a
+          class="action-btn btn-primary"
+          href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AC%D8%AF+%D8%A7%D9%84%D9%86%D9%88%D8%B1+%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B3%D9%8A%D8%A9+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>فتح الموقع على الخريطة</span>
+        </a>
+
+        <button id="addCalendarBtn" class="action-btn btn-secondary" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <line x1="12" y1="14" x2="12" y2="18"></line>
+            <line x1="10" y1="16" x2="14" y2="16"></line>
+          </svg>
+          <span>إضافة إلى التقويم</span>
+        </button>
+
+        <button id="shareBtn" class="action-btn btn-secondary" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>مشاركة الدعوة</span>
+        </button>
+      </div>
+
+      <div class="divider">✦</div>
+
+      <p class="closing-message">وجودكم يسعدنا ويكمل فرحتنا ❤️</p>
+    </section>
+
+    <p class="footer-note">محمد & لؤي • 16 يناير 2027</p>
+  </main>
+
+  <!-- إشعار منبثق -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const coverOverlay = document.getElementById('cover-overlay');
+      const openBtn = document.getElementById('openInvitationBtn');
+      const mainContent = document.getElementById('mainContent');
+      const bgMusic = document.getElementById('bgMusic');
+      const musicToggleBtn = document.getElementById('musicToggleBtn');
+      const iconPlay = document.getElementById('iconPlay');
+      const iconMute = document.getElementById('iconMute');
+      const addCalendarBtn = document.getElementById('addCalendarBtn');
+      const shareBtn = document.getElementById('shareBtn');
+      const toast = document.getElementById('toast');
+
+      let isPlaying = false;
+      let toastTimer = null;
+
+      // إظهار إشعار خفيف
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2800);
+      }
+
+      // تحديث أيقونة زر الموسيقى
+      function updateMusicUI(playing) {
+        isPlaying = playing;
+        if (playing) {
+          iconPlay.style.display = 'block';
+          iconMute.style.display = 'none';
+          musicToggleBtn.classList.add('playing');
+        } else {
+          iconPlay.style.display = 'none';
+          iconMute.style.display = 'block';
+          musicToggleBtn.classList.remove('playing');
+        }
+      }
+
+      // محاولة تشغيل الصوت مع معالجة الأخطاء في حال عدم وجود الملف بعد
+      function tryPlayMusic() {
+        try {
+          const playPromise = bgMusic.play();
+          if (playPromise !== undefined) {
+            playPromise
+              .then(() => updateMusicUI(true))
+              .catch(() => {
+                updateMusicUI(false);
+                showToast('اضغط على زر الموسيقى بعد وضع ملف wedding-song.mp3');
+              });
+          }
+        } catch (err) {
+          updateMusicUI(false);
+        }
+      }
+
+      // فتح الدعوة
+      openBtn.addEventListener('click', () => {
+        coverOverlay.classList.add('opened');
+        mainContent.classList.add('revealed');
+        musicToggleBtn.classList.add('visible');
+        tryPlayMusic();
+      });
+
+      // زر كتم / تشغيل الموسيقى
+      musicToggleBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          bgMusic.pause();
+          updateMusicUI(false);
+        } else {
+          tryPlayMusic();
+        }
+      });
+
+      // إنشاء لمعان ذهبي متحرك في الخلفية
+      const sparklesContainer = document.getElementById('sparkles-container');
+      const sparkleCount = 24;
+      for (let i = 0; i < sparkleCount; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'sparkle';
+        dot.style.left = Math.random() * 100 + 'vw';
+        const size = 2 + Math.random() * 3.5;
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.animationDuration = 8 + Math.random() * 10 + 's';
+        dot.style.animationDelay = Math.random() * 8 + 's';
+        sparklesContainer.appendChild(dot);
+      }
+
+      // العداد التنازلي إلى السبت 16 يناير 2027 الساعة 9:00 مساءً بتوقيت القاهرة (UTC+2)
+      const targetDate = new Date('2027-01-16T21:00:00+02:00').getTime();
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minutesEl.textContent = '00';
+          secondsEl.textContent = '00';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = String(days).padStart(2, '0');
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minutesEl.textContent = String(minutes).padStart(2, '0');
+        secondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // تحميل ملف التقويم (.ics)
+      addCalendarBtn.addEventListener('click', () => {
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Wedding Invitation//AR',
+          'BEGIN:VEVENT',
+          'DTSTART:20270116T190000Z',
+          'DTEND:20270116T200000Z',
+          'SUMMARY:عقد قران محمد & لؤي',
+          'DESCRIPTION:بكل الحب والفرحة يسعدنا دعوتكم لحضور عقد قران محمد & لؤي. وجودكم يسعدنا ويكمل فرحتنا.',
+          'LOCATION:مسجد النور',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'mohamed-loay-wedding.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل ملف الموعد لإضافته للتقويم');
+      });
+
+      // مشاركة الدعوة أو نسخ النص
+      shareBtn.addEventListener('click', async () => {
+        const shareText =
+          '💍 دعوة عقد قران\n\n' +
+          'بكل الحب والفرحة يسعدنا دعوتكم لحضور عقد قران:\n' +
+          'محمد & لؤي\n\n' +
+          '📅 السبت 16 يناير 2027\n' +
+          '⏰ من 9:00 إلى 10:00 مساءً\n' +
+          '📍 مسجد النور\n\n' +
+          'وجودكم يسعدنا ويكمل فرحتنا ❤️';
+
+        const shareData = {
+          title: 'دعوة عقد قران | محمد & لؤي',
+          text: shareText,
+          url: window.location.href
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (err) {
+            // إذا ألغى المستخدم المشاركة لا نعرض رسالة خطأ
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        // نسخ احتياطي متوافق مع المتصفحات وبيئة العرض
+        const textarea = document.createElement('textarea');
+        textarea.value = shareText + '\n' + window.location.href;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('تم نسخ نص الدعوة لمشاركتها');
+        } catch (err) {
+          showToast('يمكنك مشاركة رابط الصفحة مباشرة');
+        }
+        document.body.removeChild(textarea);
+      });
+    })();
+  </script>
+</body>
+</html>
+```
